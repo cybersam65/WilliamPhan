@@ -1,0 +1,14 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+<h1>Delete Task</h1>
+<!--Removes a task from the database and page comes with a cancel button-->
+<p>Are you sure that you want to delete the task "{{task.Name}}"?</p>
+<form method="POST" style = "display: flex; gap: 10px;">
+  {% csrf_token %}
+  <button type = "submit" class = "btn btn-outline-danger btn-sm d-flex justify-content-center align-items-center" style="text-decoration: none; width: 100px; height: 38px; border-radius: 10%; font-size: 16px;" title="Save">Yes, Delete</button>
+  
+  <a href = "{% url 'home' %}" class = "cancel" style = "text-decoration: none; display: flex;">Cancel</a>
+</form>
+
+{% endblock content %}

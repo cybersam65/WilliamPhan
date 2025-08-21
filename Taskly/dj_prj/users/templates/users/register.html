@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<div class = "task-form-container detailed-box" style = "margin: 0 auto; max-width: 600px; padding: 20px;">
+    <h2 style = "text-align: center; background-color: rgb(0, 126, 167); color: white;">Sign Up</h2>
+    <form method = "POST" novalidate>
+        {% csrf_token %}
+
+        <!-- Username field -->
+        <div clas = "mb-3">
+            <label for = "username" class = "form-label">Username</label>
+            <input 
+                type = "text" 
+                name = "username" 
+                id = "username" 
+                class = "form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                value = "{{ form.username.value|default:'' }}"
+                required aria-describedby="usernameHelp" maxlength = "150" autofocus>
+				<div id = "usernameHelp" class="form-text">
+					Your username must:<br>
+					&bull; Be unique<br>
+					&bull; Contain only letters, digits and @/./+/-/_ characters<br>
+					&bull; Have at most 150 characters
+				</div>
+            {% if form.username.errors %}
+                <div class = "invalid-feedback">
+                    {{ form.username.errors.0 }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Password field -->
+        <div class = "mb-3">
+            <label for="password1" class="form-label">Password</label>
+            <input 
+                type = "password" 
+                name = "password1" 
+                id = "password1" 
+                class = "form-control {% if form.password1.errors %}is-invalid{% endif %}"
+                required aria-describedby = "passwordHelp">
+				<div id = "passwordHelp" class = "form-text">
+					Your password must:<br>
+					&bull; Be at least 8 characters<br>
+					&bull; Not be too similar to your personal info<br>
+					&bull; Not be a commonly used password<br>
+					&bull; Not be entirely numeric
+				</div>
+            {% if form.password1.errors %}
+                <div class = "invalid-feedback">
+                    {{ form.password1.errors.0 }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Confirm Password field -->
+        <div class="mb-3">
+            <label for = "password2" class = "form-label">Confirm Password</label>
+            <input 
+                type="password" 
+                name="password2" 
+                id="password2" 
+                class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+                required>
+            {% if form.password2.errors %}
+                <div class = "invalid-feedback">
+                    {{ form.password2.errors.0 }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Submit button -->
+        <div class = "mt-3">
+            <input type = "submit" value = "Register" class = "btn btn-outline-primary btn-lg" style = "width: 200%;">
+        </div>
+    </form>
+
+    <div style = "text-align: center; margin-top: 15px;">
+        <p>Already have an account? <a href = "{% url 'login' %}">Login</a></p>
+    </div>
+</div>
+{% endblock content %}
+
+<!--Couldn't use Bootstrap tag directly because of vertical spacing issues so must break it down like this-->

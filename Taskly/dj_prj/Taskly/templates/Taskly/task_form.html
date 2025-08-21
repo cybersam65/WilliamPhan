@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<!--Form used to create or edit a task-->
+<div class = "task-form-container detailed-box" style = "margin: 0 auto; max-width: 600px; padding: 20px;">
+<h1 style = "text-align: center; background-color: rgb(0, 126, 167); color: white;">{% if id %} Edit {% else %} New {% endif %} Task</h1> <!--Heading changes according to selected function create or edit task-->
+<form method = "POST" novalidate style="display: flex; flex-direction: column; gap: 15px;">
+  {% csrf_token %}
+  {% bootstrap_form form %}
+  <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+  <input type = "submit" value = "Save" class = "btn btn-outline-primary btn-sm d-flex justify-content-center align-items-center" style="text-decoration: none; width: 70px; height: 38px; border-radius: 10%; font-size: 16px;" title="Save">
+</form>
+
+<a href = "{% url 'home' %}" style = "display: inline-flex; text-decoration: none;" class = "cancel">Cancel</a>
+</div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script src = "{% static 'js/slider.js' %}"></script>     <!--Incorporates a Javascript slider for the level of Importance-->
+</div>
+</div>
+{% endblock %}

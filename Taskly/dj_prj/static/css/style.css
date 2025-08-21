@@ -1,0 +1,424 @@
+h1,h2 {
+  color: rgb(0, 126, 167);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-weight: bold;
+}
+
+header {
+  width: 100%;
+  overflow-x: auto;      /* allow header itself to scroll if needed */
+}
+
+html, body {
+  width: 100%;
+  min-width: 100%;
+  overflow-x: auto;           /* allow horizontal scroll on the page */
+}
+
+/* Only affects content inside .about-page */
+.about-page img {
+  display: block;              /* removes inline spacing */
+  margin: 10px auto;           /* shrink vertical spacing between images */
+  max-width: 100%;             /* make images responsive */
+  height: auto;                /* preserve aspect ratio */
+}
+
+.about-page p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-page ol li {
+  margin-bottom: 1rem;         /* space between list items */
+}
+
+
+.container {
+  width: auto;             /* Let container expand beyond viewport */
+  min-width: 100%;         /* Ensure it doesn’t shrink */
+}
+
+
+/* General background */
+.page-background {
+  background-color: rgb(204, 219, 220);
+  min-width: fit-content; /* ensure the background doesn’t clip narrow */
+}
+
+.page-wrapper {
+  min-width: max-content;
+}
+
+/* Menu bar styling */
+.custom-navbar {
+  background-color: rgb(0, 126, 167);
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: auto; /* allow horizontal scrolling */
+  white-space: nowrap;
+  padding: 10px 20px;
+  gap: 20px;
+
+  width: 100%;
+  min-width: max-content;  /* ensures all child elements fit horizontally */
+  justify-content: space-between;
+}
+
+.custom-navbar > * {
+  flex-shrink: 0;              /* Don't allow items to shrink */
+}
+
+.custom-navbar::-webkit-scrollbar {
+  height: 8px;
+}
+.custom-navbar::-webkit-scrollbar-thumb {
+  background: #004f66;
+  border-radius: 10px;
+}
+
+/* Logo */
+.logo img {
+  max-height: 40px;
+  flex-shrink: 0;
+  flex-basis: 100%;          /* Make logo take full width on its own row */
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+/* Search box */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 250px;
+  max-width: 50%;
+  flex-grow: 1;
+  margin-top: 15px;
+}
+
+/* Dropdowns and Clear Filters */
+.dropdowns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.clear-filters-btn {
+  margin-top: 10px;
+  width: auto;
+  justify-content: center;
+  text-align: center;
+  flex: 0 0 auto;
+  min-width: unset;
+  text-decoration: none;
+  padding-left: 20px;   /* increase left padding */
+  padding-right: 20px;  /* increase right padding */
+  border: 2px solid white;  /* white border */
+  border-radius: 5px;      /* rounded corners (adjust px as needed) */
+  background-color: transparent;  /* keep transparent or set a bg color */
+  color: white;
+}
+
+.clear-filters-btn:hover {
+  background-color: #f8f9fa;
+  color: #000;
+}
+
+/* Action buttons (icons) */
+.action-buttons {
+  display: flex;
+  justify-content: center;   /* Center align the icon buttons */
+  gap: 10px;
+  align-items: center;
+  flex: 0 0 auto; /* prevent buttons from stretching */
+}
+.nav-icon img {
+  max-height: 50px;
+}
+
+/* User greeting */
+.greeting {
+  color: white;
+  font-weight: bold;
+  margin: 0 10px;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .dropdowns {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  }
+
+  .custom-navbar {
+    flex-wrap: nowrap;
+    overflow-x: visible;
+    justify-content: center;
+    gap: 10px 20px;
+  }
+
+  .clear-filters-btn {
+    width: 20%;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 100px;
+    text-align: center;
+    gap: 2px;
+    margin-right: 12px;
+    margin-bottom: 10px;
+  }
+
+  .search-box,
+  .dropdowns,
+  .action-buttons{
+    margin-left: 20px;
+    width: 100%;
+    justify-content: center;
+    flex: 1 1 auto;            /* Let them grow and shrink */
+    min-width: 200px;          /* Prevent squishing too small */
+  }
+
+  .search-box input {
+    flex: 1;
+  }
+  .dropdowns select {
+    width: 90%;
+    max-width: 150px;
+  }
+
+.dropdowns form {
+  flex-shrink: 0; /* Don't shrink below intrinsic size */
+  max-width: 100%; /* Prevent overflow */
+  flex: 1 1 auto; /* allow form to grow */
+}
+
+.dropdown-label,
+.form-select {
+  margin-top: 0; /* in case browser adds extra margin */
+  margin-bottom: 0;
+}
+
+form {
+  max-width: 50%; /* Forms scale up to 50% of container */
+  min-width: 200px; /* Minimum width */
+}
+
+.detailed-box form.d-inline {
+  margin-left: 12px;
+  max-width: none; /* don’t restrict width */
+  min-width: auto; /* shrink to fit */
+  display: inline-block; /* keep form tight and inline */
+}
+
+.task-checkbox-form {
+  width: auto;
+  min-width: 68px;
+  max-width: 150px;
+  display: inline-block;
+}
+
+.task-checkbox-form button {
+  border: 2px solid #28a745; /* thin green border */
+  background: transparent;    /* no background */
+  color: transparent;         /* hide the tick icon initially */
+  transition: all 0.3s ease;  /* smooth hover effect */
+}
+
+/* On hover show tick icon */
+.task-checkbox-form button:hover {
+  background: #28a745;         /* fill with green on hover */
+  color: white;                /* show tick icon */
+  border-color: #28a745;       /* keep green border */
+}
+
+/* When task is already completed (keep icon visible) */
+.task-box .fa-check {
+  color: #28a745; /* show tick for completed tasks */
+}
+
+.task-box {
+  border: 1px solid #ddd;        /* thin light border */
+  border-radius: 8px;            /* rounded corners */
+  padding: 10px 15px;            /* spacing inside each card */
+  margin-bottom: 10px;           /* spacing between cards */
+  background-color: rgb(192, 216, 216);        /* blueish colour for background */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* subtle shadow for depth */
+  border-color: #ccc;                       
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.task-box:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* more shadow on hover */
+  border-color: grey;                       /* darker border on hover */
+}
+
+.detailed-box {
+  max-width: 600px;
+  border: 1px solid #ddd;        /* thin light border */
+  border-radius: 8px;            /* slightly rounded corners */
+  padding: 10px 15px;            /* spacing inside each card */
+  margin-bottom: 10px;           /* spacing between cards */
+  background-color: rgb(192, 216, 216);        /* blueish colour for background */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* subtle shadow for depth */
+  border-color: #ccc;                       /* darker border on hover */
+}
+
+label, input, textarea, select{
+	display:block;
+	width:100%;
+}
+
+input[type="submit"]{
+	display:inline-block;
+	width:auto;
+}
+
+.errorlist {
+	padding:0;
+	margin:0;
+}
+.errorlist li{
+	color:red;
+	list-style:none;
+}
+
+.alert{
+	padding: 8px;	
+}
+
+.alert-success{
+	background-color: #dfd
+}
+.alert-error{
+	background-color:#ba2121;
+	color:#fff;
+}
+
+.calendar {
+  width: 98%;
+  margin: auto;
+  font-size: 13px;
+}
+
+.calendar tr, .calendar td {
+  border: 1px solid black;
+}
+
+.calendar th {
+  padding: 10px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.calendar td {
+  width: 200px;
+  height: 150px;
+  padding: 20px 0px 0px 5px;
+}
+
+.month {
+  font-size: 25px;
+}
+
+.date {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+ul {
+  height: 100%;
+  padding: 0px 5px 0px 20px;
+}
+
+a {
+  color: #000000;
+}
+
+.today {
+    display: inline-block;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 4px;
+    background-color: #c6f6d5; /* light green */
+    color: #22543d;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    padding-left: 5px;
+    width: 97%;
+    border-radius: 8px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+span.completed {
+  color: green;
+  background-color: rgb(0, 255, 0);
+}
+
+span.overdue {
+  color: white;
+  background-color:#570505;
+}
+
+span.very_urgent {
+  color: white;
+  background-color: red;
+}
+
+span.quite_urgent {
+  color: white;
+  background-color: rgb(255, 115, 0);
+}
+
+span.mid_urgent {
+  color: white;
+  background-color: #c5c506;
+}
+
+span.not_urgent {
+  color: white;
+  background-color: green;
+}
+
+/* Only apply to task form page */
+.task-form-container .form-control {
+  width: 200%;
+}
+
+.slider-container {
+  display: inline-flex; /* keep slider and number inline */
+  align-items: center;  /* vertically center them */
+  gap: 10px;            /* space between slider and number */
+}
+input[type="range"] {   /* sets slider length */
+  width: 500px;
+}
+
+.cancel {
+  display: inline-block;
+  background-color: transparent;        /* start transparent */
+  border: 1px solid #6c757d;           /* grey outline */
+  border-radius: 4px;
+  color: #393939;                      /* same grey text */
+  padding: 6px 12px;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background-color: #6c757d;            /* fill with grey */
+  border-color: #6c757d;                /* border same as fill */
+  color: #ffffff;                       /* text turns white */
+}
+

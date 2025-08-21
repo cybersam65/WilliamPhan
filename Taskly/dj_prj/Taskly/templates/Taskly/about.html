@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class = "about-page">
+<h1>About</h1>
+
+<!--Contains a guide about how to use Taskly-->
+<h2>User Guide</h2>
+<p>Welcome to Taskly, an online to-do list that will keep track of your upcoming tasks! These are the main features of Taskly you should know.</p>
+
+<ol>
+  <li>
+    <strong>The home page (upcoming tasks page) and menu bar:</strong> This is the key to your navigation. It comes with a search bar where you can search for a task you are looking for, a filter to restrict your search and a sorter to order your displayed tasks. Also, there are various buttons and their names are annotated in the images below.
+    <p><em>Before you are logged in:</em></p>
+    <!--Image-->
+    <img src = "{% static 'images/HomePageNotLoggedIn.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+    <p><em>When you are logged in:</em></p>
+    <!--Image-->
+     <img src = "{% static 'images/HomePageLoggedIn.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+    <p>So these are all the buttons in the home page and by clicking on them, you will be redirected to the corresponding page or action.</p>
+  </li>
+
+  <li>
+    <strong>Login and Signup pages:</strong> These pages are fairly straightforward as they either log you into your account or help you create a new one. Just enter your username and password credentials making sure that they adhere to the criteria provided!
+    <p><em>Login Page:</em></p>
+    <!--Image-->
+     <img src = "{% static 'images/LoginPage.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+    <p><em>Signup Page:</em></p>
+    <!--Image-->
+    <img src = "{% static 'images/SignupPage.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+  </li>
+
+  <li>
+    <strong>Create a new task page:</strong> This page allows you to add a new task to your to-do list which will appear on your home page (upcoming tasks page)! Please make sure that you follow the instructions and fill out every form field except the assessment task checkbox if your task is not an assessment task. A quick tip: make sure you set the due date of the task to the future manually to avoid an error message!
+    <p><em>Create Task Page:</em></p>
+    <!--Image-->
+     <img src = "{% static 'images/CreateTaskPage.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+  </li>
+
+  <li>
+    <strong>Detailed view page:</strong> This is where you can view a specific task and all of its information. You can also use the same edit and delete buttons as the ones on the home page to edit or delete the task. This page also gives you the option to mark the task as done. Just click on the green tick button!
+    <p><em>Detailed View Page:</em></p>
+    <!--Image-->
+    <img src = "{% static 'images/DetailedViewPage.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+  </li>
+
+  <li>
+    <strong>Completed tasks page:</strong> This is where you view all the tasks you have completed. You can also click on the task box or task title to go to the detailed view!
+    <p><em>Completed Tasks Page:</em></p>
+    <!--Image-->
+     <img src = "{% static 'images/CompletedTasksPage.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+  </li>
+
+  <li>
+    <strong>Calendar view page:</strong> One of the coolest and most popular pages in my opinion, the calendar view page shows all the tasks due in the current month at first. However, there are 4 sets of buttons you can use. The upper two buttons labelled <em>Next Due</em> and <em>Previous Due</em> are shortcut buttons that jump to the next and previous tasks regardless of how far away they are. On the other hand, the lower two buttons labelled <em>Next Month</em> and <em>Previous Month</em> just go to the next and previous months regardless if they have tasks due. Please note that once you have completed a task it will no longer show on your calendar view page. This also means that the tasks appearing in previous months are overdue.
+    <p><em>Calendar View Page:</em></p>
+    <!--Image-->
+     <img src = "{% static 'images/CalendarViewPage.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+  </li>
+
+  <li>
+    <strong>About page:</strong> This is where you learn or check out Taskly’s features which is this very guide you are reading right now! If you are ever unsure about anything please visit this page. If you find a bug or encounter a problem this guide can’t fix, please email <a href="mailto:billphan8@gmail.com">billphan8@gmail.com</a> so that I can assist you with your troubleshooting problems.
+  </li>
+
+  <li>
+    <strong>The logout button:</strong> This button simply takes you back to the login page so that you can switch accounts!
+  </li>
+
+  <li>
+    <strong>Search bar:</strong> This feature allows you to search for any task you want. It will display a list of tasks with a similar name.
+  </li>
+
+  <li>
+    <strong>Sorter:</strong> This feature orders the tasks displayed to your liking so that you can prioritise! ↓<br>
+    Some dropdown options may appear confusing at first but once you get the hang of it, you will understand. Here are all of them:
+    <p><em>Sorter:</em></p>
+    <!--Image-->
+     <img src = "{% static 'images/Sorter.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+    <ul>
+      <li><strong>Newest:</strong> Newly created tasks are displayed at the top followed by tasks created a while ago at the bottom (default).</li>
+      <li><strong>Oldest:</strong> Tasks created a while ago are displayed at the top followed by newly created tasks at the bottom.</li>
+      <li><strong>Due ↑:</strong> Tasks due soon are displayed at the top followed by tasks due later at the bottom (counts overdue tasks).</li>
+      <li><strong>Due ↓:</strong> Tasks due later are displayed at the top followed by tasks due soon at the bottom (counts overdue tasks).</li>
+      <li><strong>Important ↑:</strong> Less important tasks are displayed at the top followed by more important tasks at the bottom.</li>
+      <li><strong>Important ↓:</strong> More important tasks are displayed at the top followed by less important tasks at the bottom.</li>
+      <li><strong>Time Allocated ↑:</strong> Tasks with less time allocated are displayed at the top followed by tasks with more time allocated at the bottom.</li>
+      <li><strong>Time Allocated ↓:</strong> Tasks with more time allocated are displayed at the top followed by tasks with less time allocated at the bottom.</li>
+    </ul>
+  </li>
+
+  <li>
+    <strong>Filter:</strong> This is where you filter or restrict your search. By default, this filter is set to “All Tasks” which displays all tasks. However, you can also filter tasks by whether or not they are assessment tasks.
+    <p><em>Filter:</em></p>
+    <!--Image-->
+     <img src = "{% static 'images/Filter.png' %}" alt = "My Tasks" style = "max-width: 2000px; max-height: 1000px;">
+  </li>
+
+  <li>
+    <strong>Finally, the clear button:</strong> This button allows you to reset the sorter and filter values to their default.<br>
+    <strong>Sorter Default:</strong> Newest<br>
+    <strong>Filter Default:</strong> All Tasks
+  </li>
+</ol>
+
+<p>Thank you for reading this user guide! Now you know how to use all of Taskly’s amazing features!</p>
+</div>
+{% endblock content %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!--Next or previous task due-->
+<h1 style = "margin-left: 43%;">Calendar View</h1>
+<div style = "margin-left: 20px;">
+<div class = "calendar-nav">
+  {% if prev_due %}
+    <a href = "?day={{ prev_due.0 }}-{{ prev_due.1 }}">← Previous Due</a>
+  {% endif %}
+
+  <span class = "month">{{ month }}/{{ year }}</span>
+
+  {% if next_due %}
+    <a href = "?day={{ next_due.0 }}-{{ next_due.1 }}">Next Due →</a>
+  {% endif %}
+</div>
+
+<!--Next or previous months-->
+<div class="month-nav">
+
+  {% if month == 1 %}
+    <a href = "?day={{ year|add:-1 }}-12">← Previous Month</a>
+  {% else %}
+    <a href = "?day={{ year }}-{{ month|add:-1 }}">← Previous Month</a>
+  {% endif %}
+
+  <span class = "month">{{ month }}/{{ year }}</span>
+
+  {% if month == 12 %}
+    <a href = "?day={{ year|add:1 }}-1">Next Month →</a>
+  {% else %}
+    <a href = "?day={{ year }}-{{ month|add:1 }}">Next Month →</a>
+  {% endif %}
+</div>
+</div>
+
+<div class = "calendar-container">
+  {{ calendar|safe }}
+</div>
+
+{% endblock content %}

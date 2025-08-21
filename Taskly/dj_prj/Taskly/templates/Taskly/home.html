@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div style = "margin-left: 0; max-width: 1200px; padding: 0 30px;">
+    <h1>My Tasks</h1>
+	{% if request.user.is_authenticated%}
+		{% for task in tasks %}
+			{% if request.user == task.Creator %}
+				<div style="display: flex; align-items: center; margin-bottom: 15px;">
+					{% if task.Completed == False%}
+						<form action = "{% url 'task-complete' task.id %}" method = "post" class = "task-checkbox-form d-inline" style="flex-shrink: 0; margin: 0;">
+							{% csrf_token %}
+							<button type = "submit" class = "btn btn-outline-success btn-sm" style = "width: 40px; height: 40px; border-radius: 10%;"><i class = "fa-solid fa-check"></i></button>
+						</form>
+					{% else %}
+						<!-- Show a disabled or checked icon when completed -->
+						<div style = "width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-right: 28px;">
+						<i class = "fa-solid fa-check" style="color: green; font-size: 1.5rem;"></i>
+						</div>
+					{% endif %}
+				
+				
+				<div class = "task-box" style="flex-grow: 1;" onclick = "window.location.href='task/detailed/{{task.id}}';">
+				
+				<h2 style = "margin-left: 0; margin-top: 5px; margin-bottom: 5px"><a style = "text-decoration: none; font-size: 22px; color: rgb(0, 126, 167);" href = "task/detailed/{{task.id}}" >{{ task.Name }}</a></h2>
+				<!--Urgency warnings for tasks-->
+				{% if task.Completed %}
+					<span class = 'completed'>COMPLETED</span>
+				{% endif %}
+
+				{% if task.over_due %}
+					<span class = 'overdue'>OVERDUE</span>
+				{% endif %}
+
+				{% if task.very_urgent %}
+					<span class = 'very_urgent'>VERY URGENT</span>
+				{% endif %}
+
+				{% if task.quite_urgent %}
+					<span class = 'quite_urgent'>Quite Urgent</span>
+				{% endif %}
+
+				{% if task.mid_urgent %}
+					<span class = 'mid_urgent'>Somewhat Urgent</span>
+				{% endif %}
+
+				{% if task.not_urgent%}
+					<span class = 'not_urgent'>Not Urgent</span>
+				{% endif %}
+				
+				<p><small>Created on {{ task.DateCreated }}</small></p>
+				<!--Timer for how many days remaining until a task is due or how many days the task has been overdue-->
+				{% if task.Completed == False %}
+					{% if task.days_until_due >= 0 %}
+						<div style = "display: flex; gap: 5px; align-items: baseline; font-size: small;">
+						<p>Due on {{ task.Due}}</p>
+						<p class = "countdown" data-due = "{{ task.Due|date:'c' }}">
+						{{ task.days_until_due|floatformat:0|cut:"-" }} day{{ task.days_until_due|floatformat:0|cut:"-"|pluralize }}, 
+						{{ task.hours_until_due|floatformat:0|cut:"-" }} hour{{ task.hours_until_due|floatformat:0|cut:"-"|pluralize }}, 
+						{{ task.minutes_until_due|floatformat:0|cut:"-" }} minute{{ task.minutes_until_due|floatformat:0|cut:"-"|pluralize }},
+						{{ task.seconds_until_due|floatformat:0|cut:"-" }} second{{ task.seconds_until_due|floatformat:0|cut:"-"|pluralize }}
+						</p></div>
+					{% else %}
+						<div style = "display: flex; gap: 5px; align-items: baseline; font-size: small;">
+						<p>Overdue since {{ task.Due}}</p>
+						<p class = "countdown" data-due = "{{ task.Due|date:'c' }}">
+						{{ task.days_until_due|floatformat:0|cut:"-" }} day{{ task.days_until_due|floatformat:0|cut:"-"|pluralize }}
+						{{ task.hours_until_due|floatformat:0|cut:"-" }} hour{{ task.hours_until_due|floatformat:0|cut:"-"|pluralize }}, 
+						{{ task.minutes_until_due|floatformat:0|cut:"-" }} minute{{ task.minutes_until_due|floatformat:0|cut:"-"|pluralize }},
+						{{ task.seconds_until_due|floatformat:0|cut:"-" }} second{{ task.seconds_until_due|floatformat:0|cut:"-"|pluralize }}
+						</p></div>
+					{% endif %}
+				{% else %}
+					<p>Was due on {{ task.Due }}</p>
+				{% endif %}
+
+				<p>{{ task.Description }}</p>
+				<!--All the buttons-->
+				<div style = "display: flex; gap: 5px;">
+				<a href = "{% url 'task-edit' task.id %}" class = "btn btn-outline-primary btn-sm d-flex justify-content-center align-items-center" style = "text-decoration: none; width: 40px; height: 40px; border-radius: 10%;" title = "Edit">
+					<i class="fa-solid fa-pen-to-square fa-lg"></i>
+				</a>
+
+				&nbsp;
+
+				<a href = "{% url 'task-delete' task.id %}" class = "btn btn-outline-danger btn-sm d-flex justify-content-center align-items-center" style = "text-decoration: none; width: 40px; height: 40px; border-radius: 10%;" title = "Delete">
+					<i class = "fa-solid fa-trash fa-lg"></i>
+				</a>
+				</div>
+				</div>
+				</div>
+			{% endif%}
+			{% empty %}
+    			<p>You have no tasks to display.</p>
+				<div style = "display: flex; gap: 10px; align-items: center; margin-top: 10px; max-width: 100px;">
+					<a href = "{% url 'task-create' %}" class="btn btn-outline-primary btn-sm" style="flex: 1; text-align: center; font-size: 16px; height: 38px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+						Create
+					</a>
+				</div>
+		{% endfor%}
+	{% else %}
+	<h3>Log in to create and  view your tasks!</h3>
+	<div style = "display: flex; gap: 10px; align-items: center; margin-top: 10px; max-width: 100px;">
+		<a href = "{% url 'login' %}" class = "btn btn-outline-primary btn-sm" style = "flex: 1; text-align: center; font-size: 16px; height: 38px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+			Login
+		</a>
+	</div>
+	{% endif %}
+</div>
+{% endblock content%}
+
+{% block extra_js %}
+<script src = "{% static 'js/timeleft.js' %}"></script>	<!--Javascript program that makes the time left change dynamically without reload-->
+{% endblock %}
+
+

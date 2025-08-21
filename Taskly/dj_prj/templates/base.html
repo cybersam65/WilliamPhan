@@ -1,0 +1,131 @@
+{% load static %}
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+<!DOCTYPE html>
+<html lang = "en">
+<div class="page-wrapper">
+  <head>
+    <meta charset = "UTF-8" />
+    <meta name = "viewport" content = "width = device-width, initial-scale = 1.0"/>
+    <link rel = "stylesheet" href = "{% static 'css/style.css' %}"/>
+    <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Taskly</title>
+  </head>
+
+   <body class = "page-background">
+    <header>
+      <nav class = "custom-navbar d-flex align-items-center flex-nowrap overflow-auto">
+        <!-- Logo -->
+        <div class = "logo">
+          <a href = "{% url 'home' %}">
+            <img src = "{% static 'images/TasklyLogo.png' %}" alt = "Taskly Logo">
+          </a>
+        </div>
+
+        <!-- Search Box -->
+        <form action = "{% url 'search_tasks' %}" method = "get" class = "search-box flex-grow-1 me-2">
+          <input name = "task_name" type = "text" class = "form-control" placeholder = "Search by task name...">
+          <button type = "submit" class = "btn btn-light">
+            <i class = "fas fa-search"></i>
+          </button>
+        </form>
+
+        <!-- Dropdowns and Clear Filters -->
+        <div class = "dropdowns d-flex align-items-center gap-2 flex-nowrap">
+
+          <form method = "get" class = "d-flex gap-2 align-items-center flex-nowrap">
+            <label for = "ordering" class = "dropdown-label text-white fw-bold">Sort by:</label>
+            
+            <select name = "ordering" id = "ordering" class = "form-select form-select-sm w-auto" onchange = "this.form.submit()">
+              <option value = "-DateCreated" {% if current_ordering == '-DateCreated' %}selected{% endif %}>Newest</option>
+              <option value = "DateCreated" {% if current_ordering == 'DateCreated' %}selected{% endif %}>Oldest</option>
+              <option value = "Due" {% if current_ordering == 'Due' %}selected{% endif %}>Due ↑</option>
+              <option value = "-Due" {% if current_ordering == '-Due' %}selected{% endif %}>Due ↓</option>
+              <option value = "Importance" {% if current_ordering == 'Importance' %}selected{% endif %}>Importance ↑</option>
+              <option value = "-Importance" {% if current_ordering == '-Importance' %}selected{% endif %}>Importance ↓</option>
+              <option value = "TimeAllocated" {% if current_ordering == 'TimeAllocated' %}selected{% endif %}>Time Allocated ↑</option>
+              <option value = "-TimeAllocated" {% if current_ordering == '-TimeAllocated' %}selected{% endif %}>Time Allocated ↓</option>
+            </select>
+
+            <select name = "AssessmentTask" id = "AssessmentTask" class = "form-select form-select-sm w-auto" onchange = "this.form.submit()">
+              <option value = "all" {% if AssessmentTask == 'all' %}selected{% endif %}>All Tasks</option>
+              <option value = "true" {% if AssessmentTask == 'true' %}selected{% endif %}>Assessments Only</option>
+              <option value = "false" {% if AssessmentTask == 'false' %}selected{% endif %}>Non-Assessments Only</option>
+            </select>
+          </form>
+          </div>
+
+          <!-- Clear Filters Button -->
+          <a href = "{% url 'home' %}" class = "clear-filters-btn">
+            Clear
+          </a>
+
+        <!-- Menu Bar Buttons -->
+        <div class = "action-buttons d-flex align-items-center flex-shrink-1 gap-2">
+          {% if request.user.is_authenticated %}
+            <a href = "{% url 'home' %}" class = "nav-icon">
+              <img src = "{% static 'images/My_Tasks.png' %}" alt = "My Tasks">
+            </a>
+            <a href = "{% url 'task-create' %}" class = "nav-icon">
+              <img src = "{% static 'images/Create_Task.png' %}" alt = "Create Task">
+            </a>
+            <a href = "{% url 'task-completed' %}" class = "nav-icon">
+              <img src = "{% static 'images/Completed_Tasks.png' %}" alt = "Completed Tasks">
+            </a>
+            <a href = "{% url 'calendar' %}" class = "nav-icon">
+              <img src = "{% static 'images/Task_Calendar.png' %}" alt = "Calendar">
+            </a>
+            <a href = "{% url 'about' %}" class = "nav-icon">
+              <img src = "{% static 'images/About.png' %}" alt = "About">
+            </a>
+
+            <!-- User Greeting and Logout -->
+            <span style = "color: white; font-size: 60px; padding: 0 5px; vertical-align: middle; margin-bottom: 10px;">|</span>
+            <span class = "greeting">Hi {{ request.user.username|title }}</span>
+            <span style = "color: white; font-size: 60px; padding: 0 5px; vertical-align: middle; margin-bottom: 10px;">|</span>
+            <a href = "{% url 'logout' %}" class = "nav-icon">
+              <img src = "{% static 'images/Log_Out.png' %}" alt = "Log Out">
+            </a>
+          {% else %}
+            <a href = "{% url 'about' %}" class = "nav-icon">
+              <img src = "{% static 'images/About.png' %}" alt = "About">
+            </a>
+            <a href = "{% url 'login' %}" class = "nav-icon">
+              <img src = "{% static 'images/Log_In.png' %}" alt = "Login">
+            </a>
+            <a href = "{% url 'register' %}" class = "nav-icon">
+              <img src = "{% static 'images/Register.png' %}" alt = "Register">
+            </a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+    
+    <!--Incorporates Javascript Dynamic Clock-->
+    <b><p style = "margin: 0; max-width: 300px; padding: 0 30px;" id = "liveClock"></p></b>
+    
+    <main class = "container my-3">
+      {% if messages %}
+        <div class = "messages">
+        {% for message in messages %}
+          <div class = "alert {% if message.tags %}alert-{{ message.tags }}"{% endif %}>
+            {{ message }}
+          </div>
+        {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}
+      {% endblock %}
+    </main>
+</div>
+    <footer style = "text-align: center;">
+      <p>&copy; Copyright {% now "Y" %} William Phan</p>
+    </footer>
+    <script src = "{% static 'js/clock.js' %}"></script>
+    {% block extra_js %}                                      <!--Use to add special Javascript files that only aggect this html template-->
+    {% endblock %}
+  </body>
+</html>

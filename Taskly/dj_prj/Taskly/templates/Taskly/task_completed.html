@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style = "margin-left: 0; max-width: 1200px; padding: 0 30px;">
+    <h1>Completed Tasks</h1>
+    <!--Displays all the completed tasks-->
+    {% if tasks %}
+        {% for task in tasks %}
+            {% if request.user == task.Creator %}
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-right: 28px;">
+                        <i class="fa-solid fa-check" style="color: green; font-size: 1.5rem;"></i>                       <!--Green tick on the left side of each task box signifies completion-->
+                    </div>
+                <div class="task-box" style="flex-grow: 1;" onclick='window.location="{% url "task-detailed" task.id %}";'> <!--Even though it looks like there is a javascript syntax error with ; missing, the line is actually perfectly correct and the link works perfectly. It is just the Javascript interpreter misinterpretation in VS code that displays a false positive error message when there are no real errors.-->
+                    <h2 style = "margin-top: 5px; margin-bottom: 5px">
+                        <a style = "font-family: Verdana, Geneva, Tahoma, sans-serif; text-decoration: none; color: rgb(0, 0, 0); font-size: 22px"
+                        href = "{% url 'task-detailed' task.id %}">
+                            <b>{{ task.Name }}</b>
+                        </a>
+                    </h2>
+                    <span class = 'completed'>COMPLETED</span>
+                    <p><small>Created on {{ task.DateCreated }} by {{ task.Creator }}</small></p>
+                    <p><small>Was due on {{ task.Due }}</small></p>
+                    <p>{{ task.Description }}</p>
+                </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>No completed tasks yet!</p>
+    {% endif %}
+</div>
+{% endblock content %}
